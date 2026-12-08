@@ -28,9 +28,9 @@ export type Catalogo = { planes: PlanLanding[]; periodos: PeriodoLanding[] };
 
 export const CATALOGO_FIJO: Catalogo = {
   planes: [
-    { codigo: 'CHICA', nombre: 'Playa chica', tamano: 'Hasta 30 vehículos a la vez', rotacion: 50_000, cocheras: 70_000, destacado: false },
-    { codigo: 'MEDIANA', nombre: 'Playa mediana', tamano: 'Hasta 100 vehículos a la vez', rotacion: 70_000, cocheras: 95_000, destacado: true },
-    { codigo: 'GRANDE', nombre: 'Playa grande', tamano: 'Sin límite de vehículos', rotacion: 110_000, cocheras: 140_000, destacado: false },
+    { codigo: 'CHICA', nombre: 'Playa chica', tamano: 'Capacidad de hasta 30 vehículos', rotacion: 50_000, cocheras: 70_000, destacado: false },
+    { codigo: 'MEDIANA', nombre: 'Playa mediana', tamano: 'Capacidad de hasta 100 vehículos', rotacion: 70_000, cocheras: 95_000, destacado: true },
+    { codigo: 'GRANDE', nombre: 'Playa grande', tamano: 'Capacidad sin límite', rotacion: 110_000, cocheras: 140_000, destacado: false },
   ],
   periodos: [
     { codigo: 'MENSUAL', etiqueta: 'Mensual', meses: 1, descuento: 0, precio: 'por mes', consulta: 'mensual' },
@@ -42,7 +42,7 @@ export const CATALOGO_FIJO: Catalogo = {
 type PlanApi = { codigo: string; nombre: string; maxActivos: number | null; incluyeCocheras: boolean; precioMensual: number };
 type PeriodoApi = { codigo: string; nombre: string; meses: number; descuento: number };
 
-const tamanoDe = (max: number | null) => (max === null ? 'Sin límite de vehículos' : `Hasta ${max} vehículos a la vez`);
+const tamanoDe = (max: number | null) => (max === null ? 'Capacidad sin límite' : `Capacidad de hasta ${max} vehículos`);
 const precioDe = (meses: number) => (meses === 1 ? 'por mes' : meses === 12 ? 'por año' : `por ${meses} meses`);
 
 /** De la respuesta del backend a las tarjetas: un plan por tamaño, con su precio solo tickets y con cocheras. */

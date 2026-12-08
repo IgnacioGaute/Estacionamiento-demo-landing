@@ -159,13 +159,13 @@ export default async function Home() {
       <section id="planes" className="contenedor seccion planes">
         <div className="planes__cabeza">
           <h2 className="titulo-2"><span className="frase">Precios simples.</span> <span className="frase">Sin contar las salidas.</span></h2>
-          <p>El plan depende de cuántos vehículos de rotación tenés estacionados al mismo tiempo, no de cuántos entran por día.</p>
+          <p>El plan depende de la capacidad de tu playa, no de cuántos vehículos entran por día.</p>
         </div>
         <Planes inicial={catalogo}/>
         <div className="planes__notas">
           <div>
-            <h3>¿Qué cuenta como «a la vez»?</h3>
-            <p>Los vehículos de rotación que están dentro de la playa en ese momento. Los mensuales no cuentan, y si un día superás el rango seguís registrando normalmente.</p>
+            <h3>Capacidad de vehículos</h3>
+            <p>Es la cantidad de vehículos que entran en tu playa. Elegí el plan que cubra esa capacidad.</p>
           </div>
           <div>
             <h3>¿Tenés más de una playa?</h3>
