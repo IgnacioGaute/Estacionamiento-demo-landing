@@ -207,6 +207,7 @@
   /* Opciones del mismo ancho, en la pista y en la pastilla. */
   .planes__opcion .selector, .planes__opcion .selector .rubber-segment__thumb { grid-auto-columns: minmax(0, 1fr); }
   .planes__opcion .selector .rubber-segment__item { min-width: 0; padding: 0 7px; font-size: 12px; }
+  .selector--modalidad .rubber-segment__item { white-space: normal; line-height: 1.2; text-align: center; }
   .selector--periodo .rubber-segment__item { flex-direction: column; height: 44px; gap: 2px; }
   .plan__cifra { font-size: clamp(32px, 9vw, 42px); }
 }

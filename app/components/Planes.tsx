@@ -36,7 +36,7 @@ const posiciones = (n: number) => {
 
 export default function Planes({ inicial = CATALOGO_FIJO }: { inicial?: Catalogo }) {
   const [catalogo, setCatalogo] = useState(inicial);
-  const [cocheras, setCocheras] = useState(false);
+  const [modalidad, setModalidad] = useState('ROTACION');
   const [codigo, setCodigo] = useState(inicial.periodos[0]?.codigo ?? 'MENSUAL');
 
   useEffect(() => {
@@ -51,20 +51,25 @@ export default function Planes({ inicial = CATALOGO_FIJO }: { inicial?: Catalogo
 
   const ciclo = catalogo.periodos.find((p) => p.codigo === codigo) ?? catalogo.periodos[0] ?? CATALOGO_FIJO.periodos[0];
   const conCocheras = catalogo.planes.some((p) => p.cocheras !== null);
+  const cocheras = modalidad === 'COMPLETO' && conCocheras;
+  const soloCocheras = modalidad === 'SOLO_COCHERAS';
+  const descripcion = soloCocheras ? 'Solo cocheras mensuales' : cocheras ? 'Rotación + cocheras mensuales' : 'Tickets y rotación';
   const planes = catalogo.planes.filter((p) => !cocheras || p.cocheras !== null);
   const largos = catalogo.periodos.filter((p) => p.meses > 1).map((p) => p.consulta);
 
   return (
     <>
       <div className="planes__opciones">
-        {conCocheras && (
           <div className="planes__opcion">
             <span className="planes__opcion-label">Qué incluye</span>
-            <RubberSegment {...SELECTOR} className="selector" aria-label="Modalidad del plan"
-              value={cocheras ? 'COCHERAS' : 'ROTACION'} onChange={(v) => setCocheras(v === 'COCHERAS')}
-              items={[{ value: 'ROTACION', label: 'Tickets y rotación' }, { value: 'COCHERAS', label: '+ Cocheras mensuales' }]}/>
+            <RubberSegment {...SELECTOR} className="selector selector--modalidad" aria-label="Modalidad del plan"
+              value={cocheras ? 'COMPLETO' : soloCocheras ? 'SOLO_COCHERAS' : 'ROTACION'} onChange={setModalidad}
+              items={[
+                { value: 'ROTACION', label: 'Solo tickets' },
+                { value: 'SOLO_COCHERAS', label: 'Solo cocheras' },
+                ...(conCocheras ? [{ value: 'COMPLETO', label: 'Tickets + cocheras' }] : []),
+              ]}/>
           </div>
-        )}
         {catalogo.periodos.length > 1 && (
           <div className="planes__opcion">
             <span className="planes__opcion-label">Período de pago</span>
@@ -80,6 +85,7 @@ export default function Planes({ inicial = CATALOGO_FIJO }: { inicial?: Catalogo
 
       <div className="planes__grilla">
         {planes.map((plan) => {
+          // Solo cocheras comparte el precio de tickets, también cuando se actualiza el catálogo.
           const base = cocheras && plan.cocheras !== null ? plan.cocheras : plan.rotacion;
           const total = Math.round(base * ciclo.meses * (1 - ciclo.descuento));
           const ahorro = base * ciclo.meses - total;
@@ -108,15 +114,15 @@ export default function Planes({ inicial = CATALOGO_FIJO }: { inicial?: Catalogo
                   {ciclo.meses > 1 && (
                     <p className="plan__equivalente"><strong>{pesos(total)} {ciclo.precio}</strong>{ahorro > 0 && <> · Ahorrás {pesos(ahorro)}</>}</p>
                   )}
-                  <p className="plan__modo">{cocheras ? 'Rotación + cocheras mensuales' : 'Tickets y rotación'}</p>
+                  <p className="plan__modo">{descripcion}</p>
                 </div>
                 <ul className="puntos">
-                  <li><Check/><span>Entradas, salidas y cobros</span></li>
-                  <li><Check/><span>Tarifas, caja y turnos</span></li>
-                  <li><Check/><span>{cocheras ? 'Cocheras mensuales y cuenta corriente' : 'Comprobantes y reportes'}</span></li>
+                  <li><Check/><span>{soloCocheras ? 'Inquilinos, cocheras y abonos' : 'Entradas, salidas y cobros'}</span></li>
+                  <li><Check/><span>{soloCocheras ? 'Cobros, recibos y cuenta corriente' : 'Tarifas, caja y turnos'}</span></li>
+                  <li><Check/><span>{soloCocheras ? 'Caja y reportes' : cocheras ? 'Cocheras mensuales y cuenta corriente' : 'Comprobantes y reportes'}</span></li>
                 </ul>
                 <a className={`boton ${plan.destacado ? 'boton--oscuro' : 'boton--linea'}`}
-                  href={whatsapp(`Hola, quiero consultar por el plan ${plan.nombre}${cocheras ? ' con cocheras mensuales' : ''}, pago ${ciclo.consulta} de ${pesos(total)}.`)}
+                  href={whatsapp(`Hola, quiero consultar por el plan ${plan.nombre}, ${descripcion.toLowerCase()}, pago ${ciclo.consulta} de ${pesos(total)}.`)}
                   target="_blank" rel="noopener noreferrer">
                   Consultar este plan
                 </a>
