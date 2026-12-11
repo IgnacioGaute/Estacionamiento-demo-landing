@@ -1,5 +1,6 @@
 import { DEMO_WSP } from '../contacto';
 import Marca from './Marca';
+import { Reproducir } from './Iconos';
 
 /**
  * Barra de arriba de las dos páginas. Los links van siempre a "/#…": desde la landing el navegador
@@ -17,10 +18,12 @@ export default function Encabezado({ tono = 'claro', actual }: { tono?: 'claro' 
           <div className="encabezado__links">
             <a href="/#sistema">Sistema</a>
             <a href="/#planes">Planes</a>
-            <a href="/aprender" aria-current={actual === 'guias' ? 'page' : undefined}>Guías</a>
             <a href="/#preguntas">Preguntas</a>
           </div>
-          <a className={`boton boton--chico ${tono === 'claro' ? 'boton--oscuro' : 'boton--linea-oscura'}`} href={DEMO_WSP}
+          <a className="boton boton--chico boton--acento encabezado__guias" href="/aprender" aria-current={actual === 'guias' ? 'page' : undefined}>
+            <Reproducir/>Ver guías
+          </a>
+          <a className={`boton boton--chico ${tono === 'claro' ? 'boton--linea' : 'boton--linea-oscura'}`} href={DEMO_WSP}
             target="_blank" rel="noopener noreferrer">
             Pedir una demo
           </a>

@@ -223,6 +223,11 @@
   padding: clamp(28px, 4vw, 40px); border: 1px solid var(--line); border-radius: 16px; background: #fff;
 }
 .guias__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.acceso-guias { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; text-align: center; }
+.acceso-guias p { color: var(--text-2); line-height: 1.5; }
+.enlace-guias { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.enlace-guias:hover { text-decoration-thickness: 2px; }
+.enlace-guias svg { flex: none; width: 18px; height: 18px; }
 .guias__texto h2 { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }
 .guias__texto > p { font-size: 16px; line-height: 1.6; color: var(--text-2); }
 .guias__texto .boton { margin-top: 6px; height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; }

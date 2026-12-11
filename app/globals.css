@@ -75,6 +75,8 @@ p { text-wrap: pretty; }
 .marca { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
 .marca__icono { flex: none; width: 30px; height: 30px; }
 .encabezado__nav { display: flex; align-items: center; gap: 24px; }
+.encabezado__guias { height: 44px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.encabezado__guias[aria-current='page'] { text-decoration: underline; text-underline-offset: 4px; }
 .encabezado__links { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; }
 .encabezado__links a { padding: 8px 12px; border-radius: 999px; color: var(--text-2); transition: background-color .2s, color .2s; }
 .encabezado__links a:hover,
@@ -85,6 +87,14 @@ p { text-wrap: pretty; }
 
 @media (max-width: 820px) {
   .encabezado__links { display: none; }
+  .encabezado__nav { gap: 12px; }
+}
+
+@media (max-width: 600px) {
+  html { scroll-padding-top: 128px; }
+  .encabezado__fila { height: auto; flex-wrap: wrap; gap: 12px; padding-block: 12px; }
+  .encabezado__nav { width: 100%; }
+  .encabezado__nav > .boton { flex: 1; height: 44px; padding-inline: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

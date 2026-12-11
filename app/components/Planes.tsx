@@ -53,7 +53,7 @@ export default function Planes({ inicial = CATALOGO_FIJO }: { inicial?: Catalogo
   const conCocheras = catalogo.planes.some((p) => p.cocheras !== null);
   const cocheras = modalidad === 'COMPLETO' && conCocheras;
   const soloCocheras = modalidad === 'SOLO_COCHERAS';
-  const descripcion = soloCocheras ? 'Solo cocheras mensuales' : cocheras ? 'Rotación + cocheras mensuales' : 'Tickets y rotación';
+  const descripcion = soloCocheras ? 'Solo cocheras mensuales' : cocheras ? 'Por hora + cocheras mensuales' : 'Estacionamiento por hora';
   const planes = catalogo.planes.filter((p) => !cocheras || p.cocheras !== null);
   const largos = catalogo.periodos.filter((p) => p.meses > 1).map((p) => p.consulta);
 
@@ -65,9 +65,9 @@ export default function Planes({ inicial = CATALOGO_FIJO }: { inicial?: Catalogo
             <RubberSegment {...SELECTOR} className="selector selector--modalidad" aria-label="Modalidad del plan"
               value={cocheras ? 'COMPLETO' : soloCocheras ? 'SOLO_COCHERAS' : 'ROTACION'} onChange={setModalidad}
               items={[
-                { value: 'ROTACION', label: 'Solo tickets' },
+                { value: 'ROTACION', label: 'Por hora' },
                 { value: 'SOLO_COCHERAS', label: 'Solo cocheras' },
-                ...(conCocheras ? [{ value: 'COMPLETO', label: 'Tickets + cocheras' }] : []),
+                ...(conCocheras ? [{ value: 'COMPLETO', label: 'Por hora + cocheras' }] : []),
               ]}/>
           </div>
         {catalogo.periodos.length > 1 && (
@@ -85,7 +85,7 @@ export default function Planes({ inicial = CATALOGO_FIJO }: { inicial?: Catalogo
 
       <div className="planes__grilla">
         {planes.map((plan) => {
-          // Solo cocheras comparte el precio de tickets, también cuando se actualiza el catálogo.
+          // Solo cocheras comparte el precio por hora, también cuando se actualiza el catálogo.
           const base = cocheras && plan.cocheras !== null ? plan.cocheras : plan.rotacion;
           const total = Math.round(base * ciclo.meses * (1 - ciclo.descuento));
           const ahorro = base * ciclo.meses - total;

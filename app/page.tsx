@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { CONSULTA_WSP, DEMO_WSP, WHATSAPP_VISIBLE } from './contacto';
 import { Celular3D, Notebook3D, Tablet3D } from './components/Dispositivos';
 import Encabezado from './components/Encabezado';
-import { Calendario, Charla, Check, Comprobante, Escudo, Flecha, IconoWhatsApp, SinConexion, Ubicacion } from './components/Iconos';
+import { Calendario, Charla, Check, Comprobante, Escudo, Flecha, IconoWhatsApp, Reproducir, SinConexion, Ubicacion } from './components/Iconos';
 import Marca from './components/Marca';
 import Planes from './components/Planes';
 import { CATALOGO_FIJO, pedirCatalogo } from './catalogo';
@@ -45,6 +45,7 @@ export default async function Home() {
         <TituloPortada/>
         <p className="portada__bajada">Para playas por hora y cocheras mensuales: registrá entradas y salidas, cobrá la tarifa correcta y seguí cada movimiento de caja con el nombre de quien lo hizo.</p>
         <div className="portada__acciones">
+          <a className="boton boton--acento" href="/aprender"><Reproducir/>Ver guías</a>
           <a className="boton boton--oscuro" href={DEMO_WSP} target="_blank" rel="noopener noreferrer"><IconoWhatsApp/>Pedir una demo</a>
           <a className="boton boton--linea" href="#sistema">Ver el sistema</a>
         </div>
@@ -118,6 +119,11 @@ export default async function Home() {
         </div>
       </section>
 
+      <div className="contenedor acceso-guias">
+        <p>Mirá cómo se usa, paso a paso, en el sistema real.</p>
+        <a className="enlace-guias" href="/aprender"><Reproducir/>Ver guías del sistema<Flecha/></a>
+      </div>
+
       <section className="contenedor seccion">
         <div className="seccion__cabeza">
           <div className="seccion__titulo">
@@ -139,7 +145,7 @@ export default async function Home() {
         <div className="modulo">
           <div className="modulo__intro">
             <h2>Cocheras mensuales, en orden.</h2>
-            <p>Un módulo opcional: cada inquilino con su cochera, sus recibos y su cuenta. El abono mensual se lleva aparte de los tickets de rotación.</p>
+            <p>Cada inquilino con su cochera, sus recibos y su cuenta. Podés usarlo solo o junto al estacionamiento por hora, con los abonos mensuales por separado.</p>
           </div>
           <ul className="modulo__lista">
             <li><strong>Quién ocupa cada cochera</strong><span>Inquilino, patente, cochera asignada y abono mensual en un solo lugar.</span></li>
@@ -176,14 +182,15 @@ export default async function Home() {
             <p>Puesta en marcha sin costo, soporte directo por WhatsApp, asistente incluido y sin permanencia.</p>
           </div>
         </div>
+        <a className="enlace-guias" href="/aprender"><Reproducir/>Ver guías antes de elegir tu plan<Flecha/></a>
       </section>
 
       <section className="contenedor seccion">
         <div className="guias">
           <div className="guias__texto">
-            <h2>Miralo en acción antes de probarlo.</h2>
+            <h2>Guías en video: mirá cómo funciona.</h2>
             <p>Siete guías cortas, narradas sobre el sistema real: configuración, entrada, cobro, tarifas, caja, administración e inquilinos.</p>
-            <a className="boton boton--linea" href="/aprender">Ver las guías<Flecha/></a>
+            <a className="boton boton--acento" href="/aprender"><Reproducir/>Ver guías<Flecha/></a>
           </div>
           <div className="guias__miniaturas">
             {guides.slice(0, 3).map(guia => (
@@ -243,7 +250,7 @@ export default async function Home() {
               <strong>Producto</strong>
               <a href="#sistema">Sistema</a>
               <a href="#planes">Planes</a>
-              <a href="/aprender">Guías</a>
+              <a href="/aprender">Ver guías</a>
               <a href="#preguntas">Preguntas</a>
             </nav>
             <div className="pie__columna">
